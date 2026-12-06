@@ -183,3 +183,15 @@ mod = ({root, ctx, data, pubsub, parent, t, i18n}) ->
                     "check": ({node, ctx, ctxs}) ->
                       node.classList.toggle \active, (getv(ctx) in normv({entry: getv(ctxs.0)}))
   render: -> @mod.child.view.render!
+  # one column per entry ( row ), with labels of selected options.
+  export: ->
+    cfg = (hitf!get! or {}).config or {}
+    getv = (t) -> if typeof(t) == \string => t else (t?key or t?value or hitf!totext(t?label))
+    label = (list, k) ->
+      v = (list or []).filter(-> getv(it) == k).0
+      hitf!totext(if typeof(v) == \string => v else v?value or v?label) or k
+    v = @value! or {}
+    (cfg.entries or []).map (e, i) ->
+      k = getv e
+      sel = ((v[k] or {}).list or []).map -> label cfg.values, getv(it)
+      {uid: k, path: [label cfg.entries, k], sort-key: [i], value: sel.join(cfg.sep or ', ')}
