@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.1.6
+
+ - `export`: one column per entry, with labels of selected options
+ - upgrade `@plotdb/srcbuild` and `fedep` ( npm audit: no high / critical left )
+
+
 ## v0.1.5
 
  - move `@plotdb/srcbuild` to devDependencies
